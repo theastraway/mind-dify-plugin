@@ -140,3 +140,20 @@ def test_manifest_fields():
     assert "dify" not in m["author"]
     assert (ROOT / "_assets" / m["icon"]).is_file()
     assert (ROOT / m["privacy"]).is_file()
+
+
+# Controlled tag vocabulary enforced by langgenius/dify-plugins governance
+# (.github/scripts/governance/check_manifest_tags.py); merge is blocked without one.
+DIFY_TAG_VOCABULARY = {
+    "agent", "audio", "business", "database", "design", "devtools", "document",
+    "education", "entertainment", "finance", "image", "llm", "model_provider",
+    "news", "other", "productivity", "rag", "search", "security", "social",
+    "translation", "travel", "utilities", "videos", "weather",
+}
+
+
+def test_manifest_tags_use_marketplace_vocabulary():
+    m = yaml.safe_load((ROOT / "manifest.yaml").read_text())
+    tags = m.get("tags")
+    assert isinstance(tags, list) and tags
+    assert set(tags) <= DIFY_TAG_VOCABULARY
