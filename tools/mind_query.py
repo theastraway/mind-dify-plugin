@@ -12,12 +12,18 @@ class MindQueryTool(Tool):
 
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         client = MindClient.from_credentials(self.runtime.credentials)
-        data = client.query(
-            str(tool_parameters.get("query") or ""),
+        args = dict(
+            query=str(tool_parameters.get("query") or ""),
             mode=tool_parameters.get("mode") or None,
             max_context_tokens=to_int(tool_parameters.get("max_context_tokens")),
         )
+        data = client.query(**args)
         text = str(data.get("response") or "").strip()
+        if not text and not data.get("empty"):
+            # A blank response that MIND did not flag as empty is usually a transient retrieval miss.
+            # Retrieve-only queries cost no credits, so retry once before reporting nothing found.
+            data = client.query(**args)
+            text = str(data.get("response") or "").strip()
         if not text or data.get("empty"):
             text = (
                 "MIND found nothing for this query. An empty result means the query missed, "

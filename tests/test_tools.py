@@ -55,6 +55,20 @@ def test_query_empty_says_query_missed(api, creds):
     assert js["empty"] is True
 
 
+def test_query_retries_once_on_unflagged_blank_response(api, creds):
+    replies = iter([{"response": ""}, {"response": "Second try."}])
+    api.routes[("POST", "/developer/v1/query")] = lambda _r: __import__("httpx").Response(200, json=next(replies))
+    text, _ = run(MindQueryTool, creds, {"query": "flaky"})
+    assert text == "Second try."
+    assert len(api.requests) == 2
+
+
+def test_query_flagged_empty_does_not_retry(api, creds):
+    api.on("POST", "/developer/v1/query", body={"response": "", "empty": True})
+    run(MindQueryTool, creds, {"query": "nothing"})
+    assert len(api.requests) == 1
+
+
 def test_remember_writes_private_entry_with_tags(api, creds):
     api.on("POST", "/developer/v1/entries", body={"id": "e1", "title": "Prefers Neovim"})
     text, js = run(MindRememberTool, creds, {"content": "Ada prefers Neovim.", "title": "Prefers Neovim", "tags": "dify, prefs"})
