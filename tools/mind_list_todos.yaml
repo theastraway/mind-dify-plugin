@@ -1,0 +1,63 @@
+identity:
+  name: mind_list_todos
+  author: theastraway
+  label:
+    en_US: List MIND to-dos
+description:
+  human:
+    en_US: List to-dos from your MIND projects, filtered by project, status or text.
+  llm: List the user's to-dos in MIND. Filter by project_id, status (open, in_progress, blocked, done) or a text search.
+parameters:
+- name: project_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Project ID
+  human_description:
+    en_US: Optional project id (use List MIND projects to find it).
+  llm_description: Optional MIND project id to filter by.
+- name: status
+  type: select
+  required: false
+  form: form
+  label:
+    en_US: Status
+  human_description:
+    en_US: Optional status filter.
+  options:
+  - value: open
+    label:
+      en_US: open
+  - value: in_progress
+    label:
+      en_US: in progress
+  - value: blocked
+    label:
+      en_US: blocked
+  - value: done
+    label:
+      en_US: done
+- name: q
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Search text
+  human_description:
+    en_US: Optional text to match in titles, notes and comments.
+  llm_description: Optional text to search for in to-do titles, notes and comments.
+- name: limit
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Maximum to-dos to return (1 to 100).
+  default: 20
+  min: 1
+  max: 100
+extra:
+  python:
+    source: tools/mind_list_todos.py

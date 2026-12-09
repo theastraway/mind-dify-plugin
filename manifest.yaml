@@ -1,0 +1,34 @@
+version: 0.1.0
+type: plugin
+author: theastraway
+name: mind
+label:
+  en_US: MIND Memory
+description:
+  en_US: Long-term memory for Dify agents and workflows. Search your MIND knowledge graph, save private memories, load user context and manage to-dos.
+icon: icon.png
+icon_dark: icon.png
+repo: https://github.com/theastraway/mind-dify-plugin
+contact: support@theastraway.com
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/mind.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-09T14:13:17.813363-05:00
+privacy: PRIVACY.md
+verified: false
+network:
+  domains:
+    - m-i-n-d.ai

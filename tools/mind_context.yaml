@@ -1,0 +1,42 @@
+identity:
+  name: mind_context
+  author: theastraway
+  label:
+    en_US: Load MIND context
+description:
+  human:
+    en_US: Load the user's identity, operating rules, current priorities and recent activity from MIND, ready to place in a prompt.
+  llm: 'Load the user''s persistent context from MIND: who they are, their rules, current priorities and recent activity. Call it at the start of a conversation or task. Pass for_task to steer what comes back.'
+parameters:
+- name: for_task
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: For task
+  human_description:
+    en_US: 'Optional: one or two sentences about the task, to steer which context is returned.'
+  llm_description: Optional one or two sentences describing the task you are about to do.
+- name: sections
+  type: string
+  required: false
+  form: form
+  label:
+    en_US: Sections
+  human_description:
+    en_US: 'Comma-separated: soul, user, rules, priorities, recent. Leave empty for all five.'
+  default: user,rules,priorities,recent
+- name: max_tokens
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: Max tokens
+  human_description:
+    en_US: Soft ceiling on the returned context size (200 to 50000).
+  default: 3000
+  min: 200
+  max: 50000
+extra:
+  python:
+    source: tools/mind_context.py

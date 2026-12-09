@@ -1,0 +1,57 @@
+identity:
+  name: mind_query
+  author: theastraway
+  label:
+    en_US: Search MIND
+description:
+  human:
+    en_US: 'Search your MIND knowledge graph (people, projects, decisions, past outcomes) and return the retrieved context. Retrieve-only: no MIND credits are spent.'
+  llm: Search the user's MIND long-term memory and knowledge graph. Use it before answering questions about the user's people, projects, decisions, preferences or history, and before claiming something does not exist. Ask a specific, full-sentence question. Returns retrieved context for you to read and synthesize.
+parameters:
+- name: query
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Query
+  human_description:
+    en_US: What to look up. A specific, full-sentence question works best.
+  llm_description: A specific, full-sentence question to search the user's memory for, naming the person, project or topic.
+- name: mode
+  type: select
+  required: false
+  form: form
+  label:
+    en_US: Search mode
+  human_description:
+    en_US: mix reads graph and document text; hybrid reads the graph only; local follows one entity; global finds cross-cutting themes; naive is plain text search. Empty uses the server default.
+  options:
+  - value: mix
+    label:
+      en_US: mix
+  - value: hybrid
+    label:
+      en_US: hybrid
+  - value: local
+    label:
+      en_US: local
+  - value: global
+    label:
+      en_US: global
+  - value: naive
+    label:
+      en_US: naive
+- name: max_context_tokens
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: Max context tokens
+  human_description:
+    en_US: Ceiling on how much retrieved context is returned (1000 to 30000).
+  default: 8000
+  min: 1000
+  max: 30000
+extra:
+  python:
+    source: tools/mind_query.py

@@ -1,0 +1,71 @@
+identity:
+  name: mind_create_todo
+  author: theastraway
+  label:
+    en_US: Create MIND to-do
+description:
+  human:
+    en_US: Create a to-do inside one of your MIND projects.
+  llm: Create a to-do in a MIND project. Needs a project_id; call mind_list_projects first if you do not have one.
+parameters:
+- name: project_id
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Project ID
+  human_description:
+    en_US: The project to add the to-do to (use List MIND projects to find it).
+  llm_description: The MIND project id to create the to-do in.
+- name: title
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Title
+  human_description:
+    en_US: Short, actionable to-do title.
+  llm_description: Short, actionable to-do title.
+- name: description
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Description
+  human_description:
+    en_US: Optional details.
+  llm_description: 'Optional details: why, acceptance criteria, links.'
+- name: priority
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Priority
+  human_description:
+    en_US: Optional priority.
+  llm_description: 'Optional priority: low, medium, high or urgent.'
+  options:
+  - value: low
+    label:
+      en_US: low
+  - value: medium
+    label:
+      en_US: medium
+  - value: high
+    label:
+      en_US: high
+  - value: urgent
+    label:
+      en_US: urgent
+- name: due_date
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Due date
+  human_description:
+    en_US: Optional due date, YYYY-MM-DD.
+  llm_description: Optional due date in YYYY-MM-DD format.
+extra:
+  python:
+    source: tools/mind_create_todo.py

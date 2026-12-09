@@ -1,0 +1,22 @@
+identity:
+  name: mind_list_projects
+  author: theastraway
+  label:
+    en_US: List MIND projects
+description:
+  human:
+    en_US: List your MIND workspaces and projects with their ids, so to-dos can be listed or created.
+  llm: List the user's MIND workspaces and the projects inside them, with the project_id values that mind_create_todo and mind_list_todos need.
+parameters:
+- name: workspace_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Workspace ID
+  human_description:
+    en_US: 'Optional: only list projects in this workspace.'
+  llm_description: Optional MIND workspace id; omit to list projects in every workspace.
+extra:
+  python:
+    source: tools/mind_list_projects.py

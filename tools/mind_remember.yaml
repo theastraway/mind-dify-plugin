@@ -1,0 +1,48 @@
+identity:
+  name: mind_remember
+  author: theastraway
+  label:
+    en_US: Remember in MIND
+description:
+  human:
+    en_US: Save a fact, preference, decision or outcome to MIND as a private entry. Entries are never posted publicly.
+  llm: 'Store something worth remembering in the user''s MIND long-term memory as a PRIVATE entry: a fact, preference, decision, or the outcome of a task. Put the subject''s name and any dates or ids in the content so it can be found later.'
+parameters:
+- name: content
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Content
+  human_description:
+    en_US: What to remember. State the fact plainly with names, dates and ids.
+  llm_description: The fact, preference, decision or outcome to store. Name the subject in the first sentence and include dates and ids.
+- name: title
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Title
+  human_description:
+    en_US: Optional short title in plain words.
+  llm_description: Optional short plain-language title, no ids or type prefixes.
+- name: tags
+  type: string
+  required: false
+  form: form
+  label:
+    en_US: Tags
+  human_description:
+    en_US: Comma-separated tags added to every entry this tool writes.
+  default: dify
+- name: folder
+  type: string
+  required: false
+  form: form
+  label:
+    en_US: Folder
+  human_description:
+    en_US: Optional MIND folder name or Parent/Child path. MIND files the entry automatically when empty.
+extra:
+  python:
+    source: tools/mind_remember.py
