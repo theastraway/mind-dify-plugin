@@ -6,6 +6,10 @@ label:
   en_US: MIND Memory
 description:
   en_US: Long-term memory for Dify agents and workflows. Search your MIND knowledge graph, save private memories, load user context and manage to-dos.
+tags:
+  - agent
+  - rag
+  - productivity
 icon: icon.png
 icon_dark: icon.png
 repo: https://github.com/theastraway/mind-dify-plugin
